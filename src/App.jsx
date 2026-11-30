@@ -9,6 +9,7 @@ import DashboardPage from './pages/DashboardPage';
 import TransactionList from './components/Transaction/TransactionList';
 import AnalyticsPage from './components/Analytics/AnalyticsPage';
 import BudgetsPage from './components/Budgets/BudgetsPage';
+import RencanaPage from './components/Rencana/RencanaPage';
 import LoginPage from './components/Auth/LoginPage';
 import Toast from './components/Common/Toast';
 import useStore from './store/useStore';
@@ -103,6 +104,7 @@ const PAGES = {
   transactions: TransactionList,
   analytics: AnalyticsPage,
   budgets: BudgetsPage,
+  plan: RencanaPage,
 };
 
 function AppContent() {

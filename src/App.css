@@ -811,3 +811,148 @@ input::placeholder, textarea::placeholder { color: var(--text-disabled); }
   .hero-grid > .hero-wallet .hero-stats { margin-top: auto; }
   .poster { padding: 28px; }
 }
+
+/* ============================================================
+   05 — Rencana: checklist bulanan, portofolio, proyeksi
+   ============================================================ */
+.rencana-grid { display: grid; gap: 14px; }
+.rencana-grid > * { min-width: 0; }
+
+.plan-tabs { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--ink); margin-bottom: 14px; }
+.plan-tabs button {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 11px 8px; border: 0; background: var(--paper-light); color: var(--ink); cursor: pointer;
+  font-family: var(--font-body); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  transition: background-color var(--duration-fast), color var(--duration-fast);
+}
+.plan-tabs button + button { border-left: 2px solid var(--ink); }
+.plan-tabs button:hover { background: var(--paper-deep); }
+.plan-tabs button.active { background: var(--ink); color: var(--paper); }
+
+.plan-notice { border: 2px solid var(--ink); border-left: 8px solid var(--red); background: var(--paper-light); padding: 12px 14px; font-size: 0.8125rem; margin-bottom: 14px; }
+
+.plan-card { padding: 18px; }
+.plan-sub { font-size: 0.8125rem; color: var(--concrete-dark); line-height: 1.45; }
+.plan-sub b { color: var(--ink); }
+.plan-big { font-size: 2rem; margin-top: 10px; }
+.plan-empty { font-size: 0.8125rem; color: var(--concrete-dark); padding: 18px 0; }
+.plan-small-btn { padding: 7px 12px; font-size: 0.6875rem; }
+.plan-small-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.plan-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.plan-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.plan-inline input { flex: 1; min-width: 0; }
+
+.plan-icon-btn { width: 30px; height: 30px; display: grid; place-items: center; border: 0; background: none; color: var(--concrete-dark); cursor: pointer; }
+.plan-icon-btn:hover { background: var(--ink); color: var(--paper); }
+.plan-icon-btn--danger:hover { background: var(--red); color: #FFFFFF; }
+
+/* Checklist — blok progress & streak */
+.month-nav { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.month-nav__btn { border: 2px solid currentColor; }
+.month-nav__btn:disabled { opacity: 0.25; cursor: default; }
+.month-nav__btn:disabled:hover { background: none; border-color: currentColor; color: inherit; }
+.plan-month { margin-top: 18px; font-family: var(--font-display); font-size: 1.5rem; text-transform: uppercase; line-height: 1; }
+.plan-meter { height: 12px; border: 2px solid var(--paper); }
+.plan-meter span { display: block; height: 100%; background: var(--red); transition: width 0.14s; }
+.streak-amount .hero-currency { color: var(--ink); margin-left: 0.15em; }
+.poster-red .hero-amount { color: #FFFFFF; }
+
+.month-history { margin-top: 16px; border-top: 2px solid var(--ink); }
+.month-history button {
+  display: grid; grid-template-columns: 18px 1fr auto; align-items: center; gap: 10px; width: 100%;
+  padding: 8px 4px; border: 0; border-bottom: 1px solid rgba(14, 14, 14, 0.35); background: none; color: var(--ink);
+  font-family: var(--font-body); font-size: 0.8125rem; font-weight: 600; text-align: left; text-transform: capitalize; cursor: pointer;
+}
+.month-history button:hover, .month-history button.is-viewing { background: var(--ink); color: var(--paper); }
+.month-history__box { width: 16px; height: 16px; border: 2px solid currentColor; display: grid; place-items: center; }
+.month-history__box.is-complete { background: var(--ink); color: var(--red); }
+.month-history button:hover .month-history__box.is-complete, .month-history button.is-viewing .month-history__box.is-complete { background: var(--paper); color: var(--ink); }
+.month-history__box.is-partial { background: repeating-linear-gradient(45deg, currentColor 0 2px, transparent 2px 5px); }
+.month-history__count { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* Checklist — daftar item */
+.checklist { margin-top: 8px; }
+.checklist__row { display: flex; align-items: flex-start; gap: 12px; padding: 14px 0; border-bottom: 2px solid var(--ink); }
+.checklist__row:last-child { border-bottom: 0; }
+.checklist__box {
+  width: 28px; height: 28px; flex-shrink: 0; display: grid; place-items: center;
+  border: 2px solid var(--ink); background: #FFFFFF; color: var(--paper); cursor: pointer;
+  transition: background-color var(--duration-fast);
+}
+.checklist__box:hover { background: var(--paper-deep); }
+.checklist__row.is-done .checklist__box { background: var(--ink); }
+.checklist__num { font-family: var(--font-display); font-size: 1.125rem; line-height: 1.4; color: var(--red-text); width: 22px; flex-shrink: 0; }
+.checklist__body { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.checklist__body strong { font-size: 0.875rem; font-weight: 700; line-height: 1.35; }
+.checklist__row.is-done .checklist__body strong { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--concrete-dark); }
+.checklist__meta { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 0.75rem; color: var(--concrete-dark); }
+.checklist__amount { font-size: 1.125rem; color: var(--ink); }
+.checklist__actions { display: flex; }
+
+/* Portofolio */
+.plan-facts { display: flex; flex-wrap: wrap; gap: 12px 28px; padding-top: 12px; border-top: 2px solid var(--paper); }
+.plan-facts > div { display: grid; gap: 4px; }
+.plan-facts .kicker { color: var(--concrete); }
+.snapshot-form { display: grid; gap: 10px; margin-top: 20px; padding: 14px; border: 2px solid var(--paper); min-width: 0; }
+.snapshot-form__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.snapshot-form input, .snapshot-form select { width: 100%; min-width: 0; box-sizing: border-box; }
+.snapshot-form__sync { display: grid; gap: 6px; }
+.snapshot-form__sync .kicker { color: var(--concrete); }
+.snapshot-form__save { justify-self: start; background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.snapshot-form__save:disabled { opacity: 0.4; cursor: not-allowed; }
+.snapshot-form__save:disabled:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+
+.history-chart { width: 100%; height: 200px; margin-top: 12px; }
+.history-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.history-table th { text-align: left; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 6px 4px; border-bottom: 2px solid var(--ink); }
+.history-table td { padding: 8px 4px; border-bottom: 1px solid var(--concrete); }
+.history-table td.amount { font-size: 1rem; }
+.history-table td:last-child { width: 34px; }
+
+.plan-events { display: grid; gap: 10px; margin-top: 8px; }
+.plan-events li { display: grid; gap: 2px; padding-left: 12px; border-left: 4px solid var(--ink); font-size: 0.8125rem; }
+.plan-events .kicker { color: var(--concrete-dark); }
+
+.plan-list { display: grid; margin-top: 8px; }
+.plan-list li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 10px; padding: 12px 8px; border-bottom: 2px solid var(--ink); }
+.plan-list li:last-child { border-bottom: 0; }
+.plan-list li.is-active { background: var(--ink); color: var(--paper); }
+.plan-list li.is-active .text-secondary { color: var(--concrete); }
+.plan-list__when { font-weight: 800; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.plan-now { display: inline-block; margin-left: 6px; padding: 1px 6px; background: var(--red); color: var(--ink); font-size: 0.5625rem; letter-spacing: 0.12em; vertical-align: 2px; }
+.plan-list__what { display: grid; gap: 2px; font-size: 0.8125rem; }
+.plan-list__what .amount { font-size: 1rem; }
+
+.ratio { margin-top: 14px; padding: 12px; border: 2px dashed var(--ink); }
+.ratio__pct { font-size: 1.125rem; letter-spacing: 0; }
+.ratio input[type='range'] { width: 100%; padding: 0; border: 0; margin-top: 8px; accent-color: var(--red); background: transparent; }
+
+.projection-block { border: 2px solid var(--ink); }
+.projection { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 16px; border: 2px solid var(--ink); }
+.projection__cell { display: grid; gap: 8px; padding: 14px 12px; min-width: 0; }
+.projection__cell + .projection__cell { border-left: 2px solid var(--ink); }
+.projection__cell.is-base { background: var(--paper-deep); }
+.projection__value { font-size: clamp(1.25rem, 5cqi, 2.25rem); line-height: 1; overflow-wrap: anywhere; }
+.disclaimer { margin-top: 14px; padding: 10px 12px; border-left: 8px solid var(--red); background: var(--paper); font-size: 0.75rem; line-height: 1.45; }
+.disclaimer b { color: var(--red-text); letter-spacing: 0.08em; }
+
+.data-section { margin-top: 14px; }
+.plan-tradeoffs { display: grid; gap: 6px; margin-top: 10px; font-size: 0.8125rem; line-height: 1.45; }
+.plan-tradeoffs li { padding-left: 10px; border-left: 4px solid var(--concrete); }
+.json-editor { display: grid; gap: 8px; margin-top: 12px; }
+.json-editor textarea { width: 100%; min-height: 300px; box-sizing: border-box; font: 0.75rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; resize: vertical; }
+
+@media (max-width: 479px) {
+  .projection { grid-template-columns: 1fr; }
+  .projection__cell + .projection__cell { border-left: 0; border-top: 2px solid var(--ink); }
+  .plan-list li { grid-template-columns: 1fr; gap: 4px; }
+  .history-table th:nth-child(3), .history-table td:nth-child(3) { display: none; }
+}
+
+@media (min-width: 1024px) {
+  .rencana-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .rencana-grid > .span-2 { grid-column: 1 / -1; }
+}
+.month-history, .checklist, .plan-list, .plan-events, .plan-tradeoffs { list-style: none; margin-left: 0; padding-left: 0; }
+.plan-tradeoffs li, .plan-events li { list-style: none; }
+.checklist__amount.text-expense { color: var(--red-text); }
