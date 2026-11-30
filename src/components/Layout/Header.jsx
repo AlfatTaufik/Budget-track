@@ -8,9 +8,10 @@ const PAGE_TITLES = {
   transactions: 'Transaksi',
   analytics: 'Analitik',
   budgets: 'Amplop & Tabungan',
+  plan: 'Rencana',
 };
 
-const PAGE_NUMBERS = { dashboard: '01', transactions: '02', analytics: '03', budgets: '04' };
+const PAGE_NUMBERS = { dashboard: '01', transactions: '02', analytics: '03', budgets: '04', plan: '05' };
 
 const Header = ({ activePage }) => {
   const user = useStore((s) => s.user);
